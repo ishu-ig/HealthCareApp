@@ -1,0 +1,159 @@
+/* ==========================================================================
+   HEALTHCARE FOOTER - STYLES & ANIMATIONS
+   Modern, comprehensive healthcare footer styling
+   ========================================================================== */
+
+.hf-root {
+  background: linear-gradient(180deg, #071528 0%, #091e3e 50%, #06152b 100%);
+  position: relative;
+  overflow: hidden;
+  color: #e2e8f0;
+}
+
+/* Ambient Ambient Radial Glowing Blobs */
+.hf-glow-top-left {
+  position: absolute;
+  top: -120px;
+  left: -100px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 163, 218, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.hf-glow-bottom-right {
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 126, 87, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* Newsletter Container */
+.hf-newsletter-card {
+  background: linear-gradient(135deg, rgba(6, 163, 218, 0.12) 0%, rgba(11, 31, 63, 0.4) 100%);
+  border: 1px solid rgba(6, 163, 218, 0.25);
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hf-newsletter-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(6, 163, 218, 0.6), rgba(245, 126, 87, 0.5), transparent);
+}
+
+/* Heading Accents */
+.hf-section-heading {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.hf-section-heading::before {
+  content: '';
+  display: block;
+  width: 1.25rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #06a3da, #f57e57);
+  flex-shrink: 0;
+}
+
+/* Links Hover Effects */
+.hf-link {
+  color: rgba(226, 232, 240, 0.72);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.hf-link:hover {
+  color: #38bdf8;
+  transform: translateX(3px);
+}
+
+/* Social Buttons */
+.hf-social-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.hf-social-btn:hover {
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+  background: var(--social-color, #06a3da);
+  border-color: transparent;
+  box-shadow: 0 8px 20px -4px rgba(6, 163, 218, 0.45);
+}
+
+/* App Download Badges */
+.hf-app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.hf-app-badge:hover {
+  background: rgba(6, 163, 218, 0.16);
+  border-color: rgba(6, 163, 218, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Stat Pill Strip */
+.hf-stat-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.875rem;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hf-link,
+  .hf-social-btn,
+  .hf-app-badge {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

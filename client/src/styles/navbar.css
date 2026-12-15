@@ -1,0 +1,137 @@
+/* ==========================================================================
+   HEALTHCARE NAVBAR - STYLES & ANIMATIONS
+   Modern, accessible, responsive healthcare navigation styling
+   ========================================================================== */
+
+:root {
+  --nb-accent: #06a3da;
+  --nb-accent-dark: #0484b8;
+  --nb-navy: #0b1f3f;
+  --nb-navy-dark: #071528;
+  --nb-coral: #f57e57;
+  --nb-emerald: #059669;
+  --nb-crimson: #dc2626;
+  --nb-indigo: #6366f1;
+}
+
+/* Glassmorphic Navbar Backdrop */
+.nb-glass {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nb-glass-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px -2px rgba(11, 31, 63, 0.08), 0 2px 6px -1px rgba(11, 31, 63, 0.04);
+}
+
+/* Mode Tabs Pill Track */
+.nb-mode-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* Dropdown Animation */
+@keyframes nbDropdownIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nb-dropdown-enter {
+  animation: nbDropdownIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft Hover Pulse */
+@keyframes nbPulseSubtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.nb-pulse-subtle {
+  animation: nbPulseSubtle 3s ease-in-out infinite;
+}
+
+/* SOS Siren Tilt */
+@keyframes nbSirenTilt {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}
+
+.nb-siren-tilt {
+  animation: nbSirenTilt 2.8s ease-in-out infinite;
+}
+
+/* SOS Expanding Beacon */
+@keyframes nbSosBeacon {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%, 100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.nb-sos-beacon {
+  animation: nbSosBeacon 2.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+/* Ambulance Drive Simulator */
+@keyframes nbDriveAmbulance {
+  0%, 100% { left: 16px; }
+  50% { left: calc(100% - 40px); }
+}
+
+.nb-drive-ambulance {
+  animation: nbDriveAmbulance 3.6s ease-in-out infinite;
+}
+
+/* AI Assistant Float / Bob */
+@keyframes nbBotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.nb-bot-bob {
+  animation: nbBotBob 3s ease-in-out infinite;
+}
+
+/* Focus styles for keyboard accessibility */
+.nb-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nb-accent, #06a3da) 35%, transparent);
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .nb-dropdown-enter,
+  .nb-pulse-subtle,
+  .nb-siren-tilt,
+  .nb-sos-beacon,
+  .nb-drive-ambulance,
+  .nb-bot-bob {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

@@ -1,0 +1,416 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+@import "../styles/navbar.css";
+@import "../styles/footer.css";
+
+@theme {
+  /* Fonts */
+  --font-outfit: 'Outfit', sans-serif;
+  --font-dm: 'DM Sans', sans-serif;
+
+  /* Colors */
+  --color-nb-accent: var(--nb-accent, #06A3DA);
+  --color-nb-dark: var(--nb-accent-dark, #0484B8);
+  --color-nb-navy: #0B1F3F;
+  --color-nb-coral: #F57E57;
+  --color-nb-tint-sm: color-mix(in srgb, var(--nb-accent, #06A3DA) 6%, transparent);
+  --color-nb-tint: color-mix(in srgb, var(--nb-accent, #06A3DA) 10%, transparent);
+  --color-nb-tint-lg: color-mix(in srgb, var(--nb-accent, #06A3DA) 18%, transparent);
+
+  /* Background images */
+  --background-image-nb-grad: linear-gradient(135deg, var(--nb-accent, #06A3DA), var(--nb-accent-dark, #0484B8));
+  --background-image-nb-grad-hot: linear-gradient(135deg, #F57E57, #d05c35);
+  --background-image-nb-soft: linear-gradient(135deg, color-mix(in srgb, var(--nb-accent, #06A3DA) 8%, transparent), rgba(245, 126, 87, .05));
+
+  /* Box shadows */
+  --shadow-nb-brand: 0 4px 14px rgba(11, 31, 63, .22);
+  --shadow-nb-ring: 0 0 0 4px color-mix(in srgb, var(--nb-accent, #06A3DA) 14%, transparent);
+  --shadow-nb-focus: 0 0 0 4px color-mix(in srgb, var(--nb-accent, #06A3DA) 14%, transparent);
+  --shadow-nb-focus-dark: 0 0 0 4px color-mix(in srgb, var(--nb-accent, #06A3DA) 22%, transparent);
+
+  /* Animations */
+  --animate-itemIn: itemSlideIn 280ms cubic-bezier(.22, 1, .36, 1) backwards;
+  --animate-pdIn: pdItemIn 300ms cubic-bezier(.22, 1, .36, 1) backwards;
+  --animate-statusPulse: statusPulse 2.5s ease-in-out infinite;
+  --animate-sirenTilt: sosSirenTilt 3s ease-in-out infinite;
+  --animate-sosPulse: sosPulse 2.4s cubic-bezier(.215, .61, .355, 1) infinite;
+  --animate-sosOverlayIn: sosOverlayIn .22s ease both;
+  --animate-sosModalIn: sosModalIn .26s cubic-bezier(.22, 1, .36, 1) both;
+  --animate-sosStepPulse: sosStepPulse 1.4s ease-in-out infinite;
+  --animate-sosDrive: sosDrive 3.2s ease-in-out infinite;
+  --animate-botBob: botBob 3s ease-in-out infinite;
+  --animate-aiPulse: aiPulse 2.2s ease-out infinite;
+}
+
+@keyframes itemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pdItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes statusPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, .08);
+  }
+}
+
+@keyframes sosSirenTilt {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  15% {
+    transform: rotate(-9deg);
+  }
+
+  30% {
+    transform: rotate(9deg);
+  }
+
+  45% {
+    transform: rotate(-5deg);
+  }
+
+  60% {
+    transform: rotate(5deg);
+  }
+
+  75% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sosPulse {
+  0% {
+    transform: scale(1);
+    opacity: .9;
+  }
+
+  75%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes sosOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sosModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sosStepPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, .18);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, .08);
+  }
+}
+
+@keyframes sosDrive {
+
+  0%,
+  100% {
+    left: 14px;
+  }
+
+  50% {
+    left: calc(100% - 36px);
+  }
+}
+
+@keyframes botBob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes aiPulse {
+  0% {
+    transform: scale(1);
+    opacity: .8;
+  }
+
+  80%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ── Services.css ──
+   Per-section colors are supplied by the component as CSS variables
+   on .cat-showcase-section:
+   --accent, --accent-border, --glow, --gradient, --bg
+*/
+
+.cat-showcase-section {
+  padding: 60px 0 70px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.cat-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ── Header ── */
+.cat-showcase-header {
+  text-align: center;
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.cat-showcase-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--accent-border);
+  box-shadow: 0 4px 14px var(--glow);
+}
+
+.cat-showcase-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.cat-showcase-heading span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cat-showcase-desc {
+  color: #64748b;
+  font-size: 0.95rem;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ── Category card: one image with text below ── */
+.cat-clean-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px 6px 16px;
+  border-radius: 22px;
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 100%;
+  cursor: pointer;
+}
+
+.cat-clean-card:hover {
+  transform: translateY(-6px);
+}
+
+.cat-clean-img-wrap {
+  width: clamp(100px, 13vw, 130px);
+  height: clamp(100px, 13vw, 130px);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.cat-clean-card:hover .cat-clean-img-wrap {
+  border-color: var(--accent);
+  box-shadow: 0 14px 32px var(--glow);
+  transform: scale(1.06);
+}
+
+.cat-clean-img-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.cat-clean-img-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.45s ease;
+}
+
+.cat-clean-card:hover .cat-clean-img-inner img {
+  transform: scale(1.12);
+}
+
+.cat-clean-title {
+  margin-top: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(0.86rem, 1.3vw, 0.98rem);
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+  max-width: 130px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.22s ease;
+}
+
+.cat-clean-card:hover .cat-clean-title {
+  color: var(--accent);
+}
+
+/* ── Swiper wrapper & navigation ── */
+.cat-clean-swiper-box {
+  position: relative;
+  padding: 0 46px;
+}
+
+.cat-clean-swiper-box .swiper {
+  padding: 10px 4px 40px !important;
+}
+
+.cat-clean-nav {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  border: 1.5px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 0.95rem;
+  cursor: pointer;
+  position: absolute;
+  top: calc(50% - 30px);
+  z-index: 10;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cat-clean-nav:hover {
+  background: var(--gradient);
+  color: #ffffff;
+  border-color: transparent;
+  transform: scale(1.12);
+  box-shadow: 0 10px 24px var(--glow);
+}
+
+.cat-clean-nav.nav-prev {
+  left: 0;
+}
+
+.cat-clean-nav.nav-next {
+  right: 0;
+}
+
+/* ── Swiper pagination ── */
+.cat-showcase-section .swiper-pagination-bullet {
+  width: 7px;
+  height: 7px;
+  background: #cbd5e1;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.cat-showcase-section .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .cat-clean-swiper-box {
+    padding: 0 6px;
+  }
+
+  .cat-clean-nav {
+    display: none;
+  }
+}
