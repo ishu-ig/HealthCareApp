@@ -40,9 +40,9 @@ app.use("/api", Router)
 app.use("/invoices", express.static(path.join(__dirname, "public/invoices")))
 
 // Serve React frontend
-app.use("", express.static(path.join(__dirname, "client/build")))
+app.use("", express.static(path.join(__dirname, "admin/build")))
 app.get("/{*path}", (req, res) => {                  // ✅ FIXED: was "*"
-    res.sendFile(path.join(__dirname, "client/build", "index.html"))
+    res.sendFile(path.join(__dirname, "admin/build", "index.html"))
 })
 
 // Global error handling middleware (handles Multer errors, CORS errors, etc.)
