@@ -17,7 +17,7 @@ var whitelist = [
     'http://127.0.0.1:3000',
     'http://127.0.0.1:8000',
     'http://127.0.0.1:3001',
-    'https://healthapp-jqd5.onrender.com'
+    'https://healthcareapp-72a4.onrender.com'
 ]
 
 var corsOptions = {
